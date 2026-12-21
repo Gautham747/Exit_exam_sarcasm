@@ -22,6 +22,12 @@ The app expects `app.py`, `preprocess.py`, and `sarcasm_model.joblib` to be in `
 1. Open the notebook in Colab.
 2. Make sure those three files are available in `/content`.
 3. Install Streamlit in a notebook cell:
-
+Start the app:
    ```python
    !pip install streamlit
+!streamlit run /content/app.py --server.port 8502 --server.address 0.0.0.0 --server.enableCORS false --server.enableXsrfProtection false > /content/streamlit.log 2>&1 &
+Display it in the notebook:
+
+Python
+from google.colab import output
+output.serve_kernel_port_as_iframe(8502, height=800)
